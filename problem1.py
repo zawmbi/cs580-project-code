@@ -21,9 +21,10 @@ def hash_join(R1, R2): # joins R1(A,B) with R2(B,C) on B, returns a list of (a, 
     # probe step: for each tuple in R1 we look up its b in the hash map
     # and report (a, b, c) for every c in h[b].
     out = [] # will hold the final join result
-    for a, b in R1:
+    for t in R1: # t is (a, b). in problem 3 t can be longer, and b is still its last value
+        b = t[-1]
         for c in h.get(b, ()): # if b is not in R2 we get nothing back
-            out.append((a, b, c))
+            out.append(t + (c,)) # (a, b) with c added at the end is (a, b, c)
     return out # total time is O(|R1| + |R2| + OUT)
 
 
@@ -32,7 +33,7 @@ def nested_loop_join(R1, R2): # the slow way, only used to check the answer
     # the ones where the two b values are equal. this is O(|R1| * |R2|).
     return [(a, b, c) for a, b in R1 for b2, c in R2 if b == b2]
 
-
+# for print statements 
 def main():
     R1, R2 = load_dataset("problem1_hash_join", ["R1", "R2"]) # R1.txt is R1(A,B) and R2.txt is R2(B,C)
     print(f"R1 has {len(R1)} tuples and R2 has {len(R2)} tuples")

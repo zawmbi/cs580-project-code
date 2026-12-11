@@ -4,7 +4,7 @@ Shared helpers for the problems that load a dataset and time a run.
 import os
 import time
 
-# the data folder sits next to this file, so this works no matter where we run it from
+# the data folder sits next to this file
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 
@@ -12,7 +12,7 @@ def load_relation(path): # reads one relation file into a list of (int, int) tup
     # each line of the file is one tuple, aka two integers with a space between them.
     # schema.json says the data uses set semantics, so a tuple that
     # shows up twice in the file only gets kept once.
-    seen = set() # every tuple we have read so far, so checking for a repeat is fast
+    seen = set() # every tuple read so far
     rel = [] # will hold the tuples in the same order as the file
     with open(path) as f:
         for line in f:
@@ -33,8 +33,6 @@ def load_dataset(folder, names): # loads several relations from data/<folder>/
 
 
 def timed(fn, *args, repeats=5): # runs fn(*args) a few times, returns (result, fastest time in seconds)
-    # we keep the fastest run and not the average, because the slower runs
-    # are mostly other things on the computer getting in the way.
     best = float("inf") # starts at infinity so the first run always beats it
     result = None
     for _ in range(repeats):
