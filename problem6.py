@@ -7,7 +7,6 @@ compares the result with problem 2.
 
 Needs a running MySQL server and: pip install mysql-connector-python
 '''
-import getpass
 import mysql.connector
 from common import load_dataset, timed
 from problem2 import line_join
@@ -15,6 +14,7 @@ from problem2 import line_join
 HOST = "localhost"
 PORT = 3306
 USER = "root"
+PASSWORD = "" # no password, but you can edit it to match the MySQL server
 DATABASE = "cs580_project"
 
 QUERY = """
@@ -32,8 +32,7 @@ def run_query(cursor): # runs the join on MySQL and returns every row
 
 
 def main():
-    password = getpass.getpass(f"MySQL password for {USER}: ") # typed in, so it is not saved in the code
-    connection = mysql.connector.connect(host=HOST, port=PORT, user=USER, password=password)
+    connection = mysql.connector.connect(host=HOST, port=PORT, user=USER, password=PASSWORD)
     cursor = connection.cursor()
     cursor.execute(f"CREATE DATABASE IF NOT EXISTS {DATABASE}")
     cursor.execute(f"USE {DATABASE}")
